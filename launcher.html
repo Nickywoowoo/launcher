@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101722">
+<title>launcher</title>
+<style>
+:root{color-scheme:dark;--bg:#101722;--panel:#192433;--panel2:#202f41;--text:#f3f6fb;--muted:#9eafc2;--accent:#75baff;--line:#304155}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#233b54 0,transparent 35%),var(--bg);color:var(--text);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:calc(18px + env(safe-area-inset-top)) 18px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;background:#101722ed;backdrop-filter:blur(16px);z-index:3;border-bottom:1px solid #ffffff10}
+.brand{font-size:22px;font-weight:800;letter-spacing:-.7px}.brand span{color:var(--accent)}button,input,select{font:inherit}button{border:0;border-radius:11px;padding:11px 14px;background:var(--accent);color:#081321;font-weight:750;cursor:pointer}.iconbtn{background:var(--panel2);color:var(--text);padding:10px 12px}
+main{max-width:850px;margin:auto;padding:20px 16px 100px}.eyebrow{font-size:11px;letter-spacing:1.5px;color:var(--muted);font-weight:800}.heading{font-size:29px;letter-spacing:-1px;margin:7px 0 16px}
+.feature{border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#253e59,#172536);min-height:190px;display:flex;align-items:end;padding:20px;position:relative;margin-bottom:25px}
+.feature:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b1420ed,#0b142055),radial-gradient(ellipse at 80% 25%,#6e9bc5aa,transparent 45%)}
+.feature>*{position:relative}.feature h2{font-size:25px;margin:6px 0}.feature p{margin:0 0 13px;color:#c0cfde;font-size:13px}.feature button{background:#d6eaff}
+.toolbar{display:flex;gap:9px;margin-bottom:16px}.search{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--text);padding:12px 13px;outline:none}.search:focus{border-color:var(--accent)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:13px}.chip{white-space:nowrap;background:var(--panel);color:var(--muted);border:1px solid var(--line);padding:8px 12px;border-radius:30px;font-size:12px}.chip.active{background:#284663;color:#e4f3ff;border-color:#4b82b2}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;margin:10px 0 13px}.sectionhead h3{margin:0;font-size:18px}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.game{background:var(--panel);border:1px solid #ffffff0d;border-radius:14px;overflow:hidden;min-width:0}.cover{height:112px;display:flex;align-items:center;justify-content:center;text-align:center;padding:12px;font-weight:850;font-size:20px;letter-spacing:-.5px;background:linear-gradient(135deg,var(--c1),var(--c2));text-shadow:0 2px 10px #0008}.gamebody{padding:11px}.gametitle{font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gameinfo{font-size:11px;color:var(--muted);margin-top:4px}.gameactions{display:flex;gap:7px;margin-top:10px}.gameactions button{flex:1;padding:8px;font-size:12px}.gameactions .secondary{background:var(--panel2);color:var(--text)}
+.empty{border:1px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;color:var(--muted);grid-column:1/-1}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:4;background:#111b28f2;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 8px calc(10px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--muted);font-size:11px;padding:5px 10px}nav button.active{color:var(--accent)}nav b{display:block;font-size:19px;margin-bottom:3px}
+dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);width:min(92vw,440px);padding:20px}dialog::backdrop{background:#000a}.field{display:block;margin:12px 0}.field span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.field input,.field select{width:100%;background:#101a27;border:1px solid var(--line);border-radius:9px;padding:11px;color:var(--text)}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.modalactions .secondary{background:var(--panel2);color:var(--text)}
+.detailcover{height:150px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:27px;font-weight:850;padding:14px;margin-bottom:14px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cover{height:145px}}
+</style>
+</head>
+<body>
+<header><div class="brand">▰ <span>launcher</span></div><button class="iconbtn" id="addTop" aria-label="Add game">＋ Add</button></header>
+<main>
+<div class="eyebrow">YOUR PERSONAL GAME COLLECTION</div><div class="heading">Your Library</div>
+<section class="feature"><div><div class="eyebrow">FEATURED</div><h2 id="featureName">Warframe</h2><p id="featureDesc">Free-to-play action • Co-op</p><button id="featureView">View game</button></div></section>
+<div class="toolbar"><input class="search" id="search" placeholder="Search your library…" aria-label="Search games"><button id="addBtn">＋</button></div>
+<div class="filters"><button class="chip active" data-filter="All">All games</button><button class="chip" data-filter="Favorites">Favorites</button><button class="chip" data-filter="Recently added">Recently added</button></div>
+<div class="sectionhead"><h3 id="listTitle">All games</h3><span class="muted" id="count"></span></div>
+<div class="grid" id="games"></div>
+</main>
+<nav><button class="active" data-tab="Library"><b>▦</b>Library</button><button data-tab="Favorites"><b>♡</b>Favorites</button><button data-tab="Activity"><b>◷</b>Activity</button><button data-tab="Settings"><b>⚙</b>Settings</button></nav>
+<dialog id="addDialog"><h2 style="margin:0 0 5px">Add a game</h2><div class="muted">Add a title to your personal library.</div><form id="addForm">
+<label class="field"><span>Game name</span><input id="gameName" required maxlength="45" placeholder="e.g. Minecraft"></label>
+<label class="field"><span>Genre or note</span><input id="gameGenre" maxlength="55" placeholder="Adventure, RPG, etc."></label>
+<label class="field"><span>Launch link (optional)</span><input id="gameLink" type="url" placeholder="https://…"></label>
+<div class="modalactions"><button type="button" class="secondary" id="cancelAdd">Cancel</button><button type="submit">Add game</button></div>
+</form></dialog>
+<dialog id="detailDialog"><div id="detailContent"></div><div class="modalactions"><button class="secondary" id="closeDetail">Close</button><button id="launchBtn">Open link</button></div></dialog>
+<script>
+const palette=[["#244e6b","#17283d"],["#684b77","#292344"],["#6b493c","#28283d"],["#32665e","#1a2e3a"],["#555f87","#202944"]];
+const starter=[
+{id:1,name:"Warframe",genre:"Action • Co-op",link:"",favorite:true,added:1},
+{id:2,name:"Minecraft",genre:"Sandbox • Creative",link:"",favorite:false,added:2},
+{id:3,name:"Stardew Valley",genre:"Farming • Simulation",link:"",favorite:false,added:3},
+{id:4,name:"Hollow Knight",genre:"Action • Adventure",link:"",favorite:false,added:4}
+];
+let games;try{games=JSON.parse(localStorage.getItem("launcher-games"))||starter}catch{games=starter}
+let filter="All",tab="Library",selected=null;
+const $=id=>document.getElementById(id);
+function save(){localStorage.setItem("launcher-games",JSON.stringify(games))}
+function colors(g){return palette[(g.id||1)%palette.length]}
+function render(){
+ const q=$("search").value.toLowerCase();
+ let list=games.filter(g=>g.name.toLowerCase().includes(q)||g.genre.toLowerCase().includes(q));
+ if(filter==="Favorites"||tab==="Favorites")list=list.filter(g=>g.favorite);
+ if(filter==="Recently added")list=list.slice().sort((a,b)=>b.added-a.added).slice(0,4);
+ if(tab==="Activity")list=list.slice().sort((a,b)=>b.added-a.added);
+ if(tab==="Settings"){ $("listTitle").textContent="Settings";$("count").textContent="";$("games").innerHTML='<div class="empty">Your library is saved on this device. Use ＋ Add to add games. You can add a launch link when a game supports one.</div>';return;}
+ $("listTitle").textContent=tab==="Activity"?"Recently added":filter==="All"?"All games":filter;
+ $("count").textContent=list.length+" games";
+ $("games").innerHTML=list.length?list.map(g=>{let c=colors(g);return `<article class="game"><div class="cover" style="--c1:${c[0]};--c2:${c[1]}">${esc(g.name)}</div><div class="gamebody"><div class="gametitle">${esc(g.name)} ${g.favorite?"<span style='color:#75baff'>♥</span>":""}</div><div class="gameinfo">${esc(g.genre||"Game")}</div><div class="gameactions"><button data-open="${g.id}">Details</button><button class="secondary" data-fav="${g.id}">${g.favorite?"♥":"♡"}</button></div></div></article>`}).join(""):'<div class="empty">No games found. Add a game to get started.</div>';
+ $("games").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>showDetail(+b.dataset.open));
+ $("games").querySelectorAll("[data-fav]").forEach(b=>b.onclick=()=>{let g=games.find(x=>x.id===+b.dataset.fav);g.favorite=!g.favorite;save();render()});
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showDetail(id){selected=games.find(g=>g.id===id);if(!selected)return;let c=colors(selected);$("detailContent").innerHTML=`<div class="detailcover" style="background:linear-gradient(135deg,${c[0]},${c[1]})">${esc(selected.name)}</div><h2 style="margin:0 0 5px">${esc(selected.name)}</h2><p class="muted">${esc(selected.genre||"Game")}</p><p style="color:#c2ceda;font-size:13px">This is a library entry. Add a supported web link if you want the Open Link button to do something.</p><button class="iconbtn" id="toggleFav">${selected.favorite?"♥ Remove favorite":"♡ Add to favorites"}</button>`;$("launchBtn").disabled=!selected.link;$("launchBtn").style.opacity=selected.link?1:.45;$("detailDialog").showModal();$("toggleFav").onclick=()=>{selected.favorite=!selected.favorite;save();showDetail(id);render()}}
+$("addTop").onclick=$("addBtn").onclick=()=>$("addDialog").showModal();
+$("cancelAdd").onclick=()=>$("addDialog").close();
+$("addForm").onsubmit=e=>{e.preventDefault();let name=$("gameName").value.trim();if(!name)return;games.unshift({id:Date.now(),name,genre:$("gameGenre").value.trim(),link:$("gameLink").value.trim(),favorite:false,added:Date.now()});save();$("addForm").reset();$("addDialog").close();filter="All";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter==="All"));render()};
+$("search").oninput=render;
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;tab="Library";document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.tab==="Library"));render()});
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;filter=tab==="Favorites"?"Favorites":"All";document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x.dataset.filter===filter));render()});
+$("closeDetail").onclick=()=>$("detailDialog").close();
+$("launchBtn").onclick=()=>{if(selected?.link)window.open(selected.link,"_blank","noopener")};
+$("featureView").onclick=()=>showDetail(1);
+render();
+</script>
+</body></html>
